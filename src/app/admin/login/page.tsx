@@ -6,19 +6,17 @@ import { postJson } from "@/lib/client";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@emberoak.cafe");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setLoading(true); setError("");
     try {
-      const data = await postJson("/api/auth/login", { email, password });
-      localStorage.setItem("ember_admin_token", data.token);
-      localStorage.setItem("ember_admin", JSON.stringify(data.admin));
+      await postJson("/api/auth/login", { email, password });
       router.push("/admin");
-    } catch (err: any) { setError(err.message || "Login failed"); } finally { setLoading(false); }
+    } catch (err: unknown) { setError(err instanceof Error ? err.message : "Login failed"); } finally { setLoading(false); }
   }
 
   return (
@@ -43,15 +41,7 @@ export default function AdminLoginPage() {
             <label className="block"><span className="text-[11px] font-extrabold tracking-wide text-[#7A5A40] uppercase">Password</span><input type="password" required value={password} onChange={e => setPassword(e.target.value)} className="mt-1.5 w-full border border-[#E2D5BC] rounded-2xl px-4 py-3 text-sm outline-none focus:border-[#B4652A]" /></label>
             <button disabled={loading} className="w-full py-3.5 rounded-full bg-[#8A4B22] hover:bg-[#74401E] disabled:opacity-60 text-white font-extrabold text-sm shadow">{loading ? "Signing in…" : "Sign in to Admin Portal →"}</button>
           </form>
-          <div className="mt-6 bg-[#F7EFE0] rounded-2xl p-4 text-[13px]">
-            <b className="block text-[#7A4A26] mb-1.5">🧪 Demo credentials (pre-filled)</b>
-            <p className="text-[#7A6352]">Admin: <code className="bg-white px-1.5 py-0.5 rounded font-semibold">admin@emberoak.cafe</code> / <code className="bg-white px-1.5 py-0.5 rounded font-semibold">admin123</code></p>
-            <p className="text-[#7A6352] mt-1">Manager: <code className="bg-white px-1.5 py-0.5 rounded font-semibold">manager@emberoak.cafe</code> / <code className="bg-white px-1.5 py-0.5 rounded font-semibold">manager123</code></p>
-            <div className="flex gap-2 mt-3">
-              <button onClick={() => { setEmail("admin@emberoak.cafe"); setPassword("admin123"); }} className="px-3 py-1.5 rounded-full bg-[#2B1810] text-white text-xs font-bold">Use Admin</button>
-              <button onClick={() => { setEmail("manager@emberoak.cafe"); setPassword("manager123"); }} className="px-3 py-1.5 rounded-full border border-[#D9C4A5] text-xs font-bold text-[#7A4A26]">Use Manager</button>
-            </div>
-          </div>
+          <p className="mt-5 rounded-2xl bg-[#F7EFE0] p-4 text-[13px] text-[#7A6352]">The administrator account is created with the private credentials configured for the database seed. Ask the cafe owner for access.</p>
         </div>
       </div>
     </main>

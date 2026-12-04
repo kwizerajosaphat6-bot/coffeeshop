@@ -25,8 +25,10 @@ export default function AdminStaffPage() {
   }
   async function remove(s: any) {
     if (!confirm(`Remove ${s.name} from the team?`)) return;
-    await deleteJson(`/api/staff/${s.id}`).catch(() => {});
-    setRows(prev => prev.filter(x => x.id !== s.id));
+    try {
+      await deleteJson(`/api/staff/${s.id}`);
+      setRows(prev => prev.filter(x => x.id !== s.id));
+    } catch { }
   }
 
   const payroll = rows.filter(s => s.status === "Active").reduce((sum, s) => sum + (s.hourlyRateCents || 0), 0);

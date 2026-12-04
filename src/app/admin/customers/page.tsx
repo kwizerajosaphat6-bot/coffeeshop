@@ -36,8 +36,10 @@ export default function AdminCustomersPage() {
   }
   async function remove(c: any) {
     if (!confirm(`Remove ${c.name} from loyalty?`)) return;
-    await deleteJson(`/api/customers/${c.id}`).catch(() => {});
-    setRows(prev => prev.filter(x => x.id !== c.id));
+    try {
+      await deleteJson(`/api/customers/${c.id}`);
+      setRows(prev => prev.filter(x => x.id !== c.id));
+    } catch { }
   }
 
   const filtered = useMemo(() => rows.filter(c => !query || (c.name + (c.email || "") + (c.phone || "")).toLowerCase().includes(query.toLowerCase())), [rows, query]);

@@ -40,8 +40,10 @@ export default function AdminProductsPage() {
   }
   async function remove(p: Product) {
     if (!confirm(`Delete "${p.name}" from the menu?`)) return;
-    await deleteJson(`/api/products/${p.id}`).catch(() => {});
-    setProducts(prev => prev.filter(x => x.id !== p.id));
+    try {
+      await deleteJson(`/api/products/${p.id}`);
+      setProducts(prev => prev.filter(x => x.id !== p.id));
+    } catch { }
   }
 
   return (

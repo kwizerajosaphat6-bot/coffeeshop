@@ -17,8 +17,10 @@ export default function AdminReservationsPage() {
   }
   async function remove(id: number) {
     if (!confirm("Delete this reservation?")) return;
-    await deleteJson(`/api/reservations/${id}`).catch(() => {});
-    setRows(prev => prev.filter(r => r.id !== id));
+    try {
+      await deleteJson(`/api/reservations/${id}`);
+      setRows(prev => prev.filter(r => r.id !== id));
+    } catch { }
   }
 
   const filtered = useMemo(() => rows.filter(r => filter === "All" || r.status === filter), [rows, filter]);

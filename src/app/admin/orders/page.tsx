@@ -17,13 +17,17 @@ export default function AdminOrdersPage() {
   useEffect(() => { load(); }, []);
 
   async function setStatus(id: number, status: string) {
-    await patchJson(`/api/orders/${id}`, { status }).catch(() => {});
-    setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
+    try {
+      await patchJson(`/api/orders/${id}`, { status });
+      setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
+    } catch { }
   }
   async function remove(id: number) {
     if (!confirm("Delete this order permanently?")) return;
-    await deleteJson(`/api/orders/${id}`).catch(() => {});
-    setOrders(prev => prev.filter(o => o.id !== id));
+    try {
+      await deleteJson(`/api/orders/${id}`);
+      setOrders(prev => prev.filter(o => o.id !== id));
+    } catch { }
   }
 
   const filtered = useMemo(() => orders.filter(o => {

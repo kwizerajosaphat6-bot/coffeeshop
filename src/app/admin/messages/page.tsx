@@ -18,8 +18,10 @@ export default function AdminMessagesPage() {
   }
   async function remove(m: any) {
     if (!confirm("Delete this message?")) return;
-    await deleteJson(`/api/messages/${m.id}`).catch(() => {});
-    setRows(prev => prev.filter(x => x.id !== m.id));
+    try {
+      await deleteJson(`/api/messages/${m.id}`);
+      setRows(prev => prev.filter(x => x.id !== m.id));
+    } catch { }
   }
 
   const unread = rows.filter(r => !r.isRead).length;

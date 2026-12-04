@@ -31,8 +31,10 @@ export default function AdminInventoryPage() {
   }
   async function remove(item: any) {
     if (!confirm(`Remove "${item.name}" from inventory?`)) return;
-    await deleteJson(`/api/inventory/${item.id}`).catch(() => {});
-    setItems(prev => prev.filter(x => x.id !== item.id));
+    try {
+      await deleteJson(`/api/inventory/${item.id}`);
+      setItems(prev => prev.filter(x => x.id !== item.id));
+    } catch { }
   }
 
   const filtered = useMemo(() => items.filter(i => {
