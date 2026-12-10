@@ -25,7 +25,7 @@ export default function ContactPage() {
     <main className="container py-14">
       <div className="section-heading"><span className="eyebrow">We’d love to hear from you</span><h1 className="font-serif text-5xl font-bold mt-2">Say hello.</h1><p>Questions about catering, wholesale, an event—or just want to tell us what you think?</p></div>
       <div className="grid lg:grid-cols-[1fr_1.5fr] gap-6 items-start">
-        <aside className="rounded-3xl bg-[#2B1810] p-7 text-white"><h2 className="font-serif text-2xl font-bold">Visit the cafe</h2><p className="mt-4 leading-7 text-[#EADDC8]">128 Maplewood Avenue<br />Portland, OR 97205<br /><br />Every day · 7:00am–5:00pm<br />(503) 555-0147<br />hello@emberoak.cafe</p></aside>
+        <aside className="rounded-3xl bg-[#2B1810] p-7 text-white"><h2 className="font-serif text-2xl font-bold">Visit the cafe</h2><p className="mt-4 leading-7 text-[#EADDC8]">KG 7 Avenue, Kacyiru<br />Kigali, Rwanda<br /><br />Every day · 7:00am–5:00pm</p></aside>
         <form onSubmit={submit} className="form-card space-y-4">
           {status && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{status}</p>}
           {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

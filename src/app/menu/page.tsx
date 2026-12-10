@@ -63,7 +63,7 @@ export default function MenuPage() {
       <div className="section-heading">
         <span className="eyebrow">Roasted here. Made fresh.</span>
         <h1 className="font-serif text-5xl font-bold mt-2">The menu</h1>
-        <p>Order ahead for pickup or dine in. Prices are in USD; Portland has no sales tax.</p>
+        <p>Order ahead for pickup or dine in. Prices are shown in USD.</p>
       </div>
       {error && <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {message && <p role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
@@ -101,7 +101,7 @@ export default function MenuPage() {
           <form onSubmit={submitOrder} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="form-label">Your name<input required maxLength={160} value={customerName} onChange={(event) => setCustomerName(event.target.value)} className="form-control" /></label>
-              <label className="form-label">Email for Ember Points (optional)<input type="email" maxLength={254} value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} className="form-control" /></label>
+              <label className="form-label">Email for Coffee Delicious rewards (optional)<input type="email" maxLength={254} value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} className="form-control" /></label>
               <label className="form-label">Phone (optional)<input maxLength={40} value={customerPhone} onChange={(event) => setCustomerPhone(event.target.value)} className="form-control" /></label>
               <label className="form-label">Order type<select value={orderType} onChange={(event) => setOrderType(event.target.value as "Pickup" | "Dine-in")} className="form-control"><option>Pickup</option><option>Dine-in</option></select></label>
             </div>

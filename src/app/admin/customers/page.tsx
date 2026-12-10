@@ -47,7 +47,7 @@ export default function AdminCustomersPage() {
   const totalVisits = rows.reduce((s, c) => s + (c.visits || 0), 0);
 
   return (
-    <AdminShell title="Customers & Loyalty" subtitle="Ember Points members — points auto-credit when guests order online with their email">
+    <AdminShell title="Customers & Loyalty" subtitle="Coffee Delicious rewards members — points auto-credit when guests order online with their email">
       <div className="grid sm:grid-cols-3 gap-4 mb-5">
         <div className="bg-white border border-[#EBDFCC] rounded-3xl p-5"><span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9A8471]">Members</span><b className="font-serif text-3xl block mt-1">{rows.length}</b></div>
         <div className="bg-white border border-[#EBDFCC] rounded-3xl p-5"><span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9A8471]">Total visits</span><b className="font-serif text-3xl block mt-1">{totalVisits}</b></div>

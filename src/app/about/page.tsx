@@ -19,17 +19,17 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10 text-center">
         <p className="text-xs font-extrabold tracking-[0.2em] text-[#B4652A] uppercase">Our Story</p>
         <h1 className="font-serif text-5xl md:text-6xl font-bold mt-3 leading-tight">Born from a roastery,<br />built like a living room.</h1>
-        <p className="text-[#7A6352] mt-5 max-w-2xl mx-auto leading-relaxed">In 2021 Maya Chen started roasting beans in a borrowed garage with a secondhand 5kg roaster and a stubborn idea: that a coffee shop should feel like exhaling. Ember &amp; Oak is that idea, four years and thousands of regulars later.</p>
+        <p className="text-[#7A6352] mt-5 max-w-2xl mx-auto leading-relaxed">Coffee Delicious was built around a simple idea: a coffee shop should feel like exhaling. Today, we bring fresh coffee, warm pastries and a welcoming place to gather to Kigali.</p>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {IMGS.map((src, i) => <img key={i} src={src} alt="Inside Ember and Oak" className="rounded-3xl h-56 md:h-72 w-full object-cover" />)}
+        {IMGS.map((src, i) => <img key={i} src={src} alt="Inside Coffee Delicious" className="rounded-3xl h-56 md:h-72 w-full object-cover" />)}
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-6 text-[#6B5546] leading-relaxed">
           <h2 className="font-serif text-3xl font-bold text-[#2B1810]">How we work</h2>
-          <p>Every bean is roasted in-house in small weekly batches — never more than 14 days from roast to cup. Our Ember Blend (Brazilian base, Colombian middle, Ethiopian top) anchors the espresso bar, while a rotating single-origin takes over the V60 brew bar each month. Current pour: Ethiopian Yirgacheffe — floral, bright, almost tea-like.</p>
+          <p>Every bean is roasted in-house in small weekly batches — never more than 14 days from roast to cup. Our house blend anchors the espresso bar, while a rotating single-origin takes over the V60 brew bar each month. Current pour: Ethiopian Yirgacheffe — floral, bright, almost tea-like.</p>
           <p>The bakery runs on a 6am start. Elena laminates croissant dough over three days; muffins and banana espresso bread come out of the oven before the first espresso shot is pulled. Brunch is served until 3pm — avocado toast on thick-cut sourdough from our neighbours at Fieldstone Bakery, eggs from Green Valley Dairy.</p>
           <p>We&apos;re a neighbourhood room first: free Wi-Fi, plugs at the long oak table, a book-swap shelf, dogs on the patio, and baristas who will absolutely remember your order. That&apos;s not a policy — it&apos;s just how Jordan runs the bar.</p>
           <div className="grid sm:grid-cols-3 gap-4 pt-2">
@@ -49,7 +49,7 @@ export default function AboutPage() {
           </div>
           <div className="bg-[#FFFDF8] border border-[#EBDFCC] rounded-3xl p-6">
             <h3 className="font-serif text-xl font-bold">Visit us</h3>
-            <p className="text-sm text-[#7A6352] mt-2 leading-relaxed">128 Maplewood Avenue<br />Portland, OR 97205<br />📞 (503) 555-0147<br />✉️ hello@emberoak.cafe</p>
+            <p className="text-sm text-[#7A6352] mt-2 leading-relaxed">KG 7 Avenue, Kacyiru<br />Kigali, Rwanda</p>
             <Link href="/reserve" className="inline-block mt-4 px-5 py-2.5 rounded-full bg-[#8A4B22] text-white text-sm font-bold">Book a Table →</Link>
           </div>
         </aside>

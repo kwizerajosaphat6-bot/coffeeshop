@@ -41,7 +41,7 @@ export function AdminShell({ title, subtitle, children }: { title: string; subti
       {checkingSession && <div className="fixed inset-0 z-50 grid place-items-center bg-[#FAF6EF] text-sm font-semibold text-[#7A5A40]">Checking staff session…</div>}
       <header className="bg-[#2B1810] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
-          <Link href="/admin" className="font-serif font-bold text-xl">Ember &amp; Oak <span className="text-[#D6A36B]">Admin</span></Link>
+          <Link href="/admin" className="font-serif font-bold text-xl">Coffee Delicious <span className="text-[#D6A36B]">Admin</span></Link>
           <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden ml-auto rounded-lg border border-white/30 px-3 py-1.5 text-sm">Menu</button>
           <button onClick={signOut} className="hidden md:block ml-auto text-sm text-[#EADDC8] hover:text-white">Sign out</button>
         </div>
@@ -59,7 +59,7 @@ export function AdminShell({ title, subtitle, children }: { title: string; subti
         </div>
         {children}
       </main>
-      <footer className="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-xs text-[#9A8471]">Ember &amp; Oak · Admin portal</footer>
+      <footer className="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-xs text-[#9A8471]">Coffee Delicious · Admin portal</footer>
     </div>
   );
 }

@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
         <div className="relative p-12 flex flex-col h-full justify-end">
           <span className="text-5xl mb-4">☕</span>
           <h2 className="font-serif text-white text-4xl font-bold leading-tight">The back of house,<br />beautifully organised.</h2>
-          <p className="text-[#D8C4AB] mt-3 max-w-sm text-sm leading-relaxed">Orders, menu, inventory, staff, reservations and loyalty — everything Ember &amp; Oak runs on, in one portal.</p>
+          <p className="text-[#D8C4AB] mt-3 max-w-sm text-sm leading-relaxed">Orders, menu, inventory, staff, reservations and loyalty — everything Coffee Delicious runs on, in one portal.</p>
         </div>
       </div>
       <div className="grid place-items-center p-6 bg-[#FAF6EF]">
@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
           <Link href="/" className="text-xs font-bold text-[#9A8471] hover:text-[#8A4B22]">← Back to website</Link>
           <div className="w-14 h-14 rounded-2xl bg-[#2B1810] grid place-items-center text-2xl mt-4 mb-4">🔐</div>
           <h1 className="font-serif text-3xl font-bold">Admin Portal</h1>
-          <p className="text-sm text-[#8A7260] mt-1.5">Staff sign-in for Ember &amp; Oak Coffee House.</p>
+          <p className="text-sm text-[#8A7260] mt-1.5">Staff sign-in for Coffee Delicious.</p>
           {error && <p className="mt-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">{error}</p>}
           <form onSubmit={submit} className="mt-6 space-y-4">
             <label className="block"><span className="text-[11px] font-extrabold tracking-wide text-[#7A5A40] uppercase">Email</span><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="mt-1.5 w-full border border-[#E2D5BC] rounded-2xl px-4 py-3 text-sm outline-none focus:border-[#B4652A]" /></label>

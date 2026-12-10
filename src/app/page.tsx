@@ -11,7 +11,7 @@ export default function HomePage() {
     <main>
       <section className="hero">
         <div className="hero-inner">
-          <span className="eyebrow">A neighbourhood coffee house · Portland, Oregon</span>
+          <span className="eyebrow">A neighbourhood coffee house · Kigali, Rwanda</span>
           <h1>Make room<br />for a slower<br />kind of morning.</h1>
           <p>Small-batch roasted coffee, warm pastries and a table that feels like yours. Come in, stay awhile.</p>
           <div className="flex flex-wrap gap-3 mt-7">

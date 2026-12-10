@@ -21,7 +21,7 @@ export default function AdminDashboard() {
   ] : [];
 
   return (
-    <AdminShell title="Dashboard" subtitle="Good morning — here's Ember & Oak at a glance. All numbers live from PostgreSQL.">
+    <AdminShell title="Dashboard" subtitle="Good morning — here's Coffee Delicious at a glance. All numbers live from PostgreSQL.">
       {loading && !stats ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{[1,2,3,4].map(i => <div key={i} className="h-32 rounded-3xl bg-white animate-pulse border border-[#EBDFCC]" />)}</div>
       ) : stats ? (

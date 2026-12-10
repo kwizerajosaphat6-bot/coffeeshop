@@ -1,6 +1,6 @@
-# Ember & Oak Coffee House
+# Coffee Delicious
 
-A full-stack Next.js app for the Ember & Oak cafe. The public website, admin portal, and JSON API run in one Vercel project; PostgreSQL data is stored in Neon. The API uses same-origin `/api/*` routes, so the browser does not need a separate backend URL or cross-origin configuration.
+A full-stack Next.js app for the Coffee Delicious cafe in Kigali, Rwanda. The public website, admin portal, and JSON API run in one Vercel project; PostgreSQL data is stored in Neon. The API uses same-origin `/api/*` routes, so the browser does not need a separate backend URL or cross-origin configuration.
 
 ## Stack
 
